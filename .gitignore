@@ -50,3 +50,6 @@ credentials*.json
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+
+# Notebooks de trabalho (rascunho e execução intermediária); a versão entregue tem o nome limpo
+notebooks/_*.ipynb

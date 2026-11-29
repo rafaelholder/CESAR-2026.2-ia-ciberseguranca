@@ -28,6 +28,7 @@ xgboost==3.4.1            # experimentos de modelo
 tensorflow                # aula 2  — carrega o modelo .h5 do Teachable Machine
 tf-keras                  # aula 2  — compatibilidade Keras 2 sob TF novo
 torch                     # aula 1  — checagem de ambiente/GPU
+anthropic                 # aula 13 — triagem de alertas com LLM (SDK oficial; chave via Secrets do Colab)
 # pygraphviz              # aula 6  — visualização opcional do grafo (requer o Graphviz do sistema)
 
 # google-colab NÃO é instalável fora do Colab (drive.mount, files.download são só de lá).

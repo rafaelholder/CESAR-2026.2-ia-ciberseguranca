@@ -17,9 +17,12 @@ Projeto do semestre: escolho um problema de segurança, construo um detector com
 │   ├── aula3_ml_ciberseguranca_cicids2017.ipynb
 │   ├── aulas4_metricas_validacao_phishing_alunos.ipynb
 │   ├── aula5_modelagem_detector_malware_uci_splunk.ipynb
-│   └── aula6_ueba_anomalias_process_mining.ipynb
+│   ├── aula6_ueba_anomalias_process_mining.ipynb
+│   ├── aula10_ataques_adversariais_fgsm_pgd.ipynb   # Etapa 2: FGSM, PGD e defesas
+│   └── aula13_triagem_llm.ipynb                     # Etapa 2: triagem de alertas com LLM
 ├── av1/                  # relatório, guia, roteiro e apresentação da AV1
 │   └── Entregas/         # pacote de entrega: relatório (PDF) + notebook + apresentação
+├── av2/                  # relatório de ataques e defesas, matriz de risco AI RMF, figuras
 ├── respostas/            # respostas das atividades + PDFs de evidência
 ├── models/               # modelo_aula2.h5 (alvo dos ataques da aula 10) + labels
 ├── data/
@@ -88,6 +91,15 @@ Notebook escolhido: **aula 5** (Random Forest sobre a base UCI 541). Fiz duas al
 2. **Avaliação** — troco o split aleatório por um **split por procedência do malware** (treino numa fonte, teste na outra), que mede a generalização sem vazamento de fonte.
 
 O relatório, o roteiro, o guia e a apresentação estão em [`av1/`](av1/); o pacote de entrega (relatório em PDF + notebook executado + apresentação) está em [`av1/Entregas/`](av1/Entregas/).
+
+## AV2 — Etapa 2 (atacar e defender)
+
+Alvo principal: o classificador de imagens da aula 2 (`models/modelo_aula2.h5`, MobileNetV2 do Teachable Machine). No notebook da [aula 10](notebooks/aula10_ataques_adversariais_fgsm_pgd.ipynb):
+
+- **Ataques de evasão (caixa-branca, L∞):** FGSM e PGD. Com ε = 0,01 (cerca de um nível de 8 bits) a acurácia no teste cai de **100 % para 9 % (FGSM) e 0 % (PGD)**.
+- **Defesas, com antes × depois (Parte E):** treino adversarial com PGD (ε = 0,01), com um modelo de controle, e redução de profundidade de bits avaliada contra um atacante que conhece a defesa (BPDA). Sob PGD em ε = 0,01: original **0 %**, controle **0 %**, treino adversarial **92 %**; redução de bits **53 %** contra o atacante ingênuo e **22 %** contra o adaptativo (mascaramento de gradiente).
+
+Documentos em [`av2/`](av2/): o [relatório de ataques e defesas](av2/relatorio_evasao_aula10.md) (e o PDF) e a [matriz de risco pelo NIST AI RMF](av2/matriz_risco_ai_rmf.md) do detector de malware da AV1. O [protótipo de triagem com LLM](notebooks/aula13_triagem_llm.ipynb) da aula 13 roda em modo offline sem chave; o modo LLM precisa de `ANTHROPIC_API_KEY` nos Secrets do Colab.
 
 ### Protocolo de avaliação (padrão de todo experimento)
 
