@@ -19,7 +19,8 @@ Projeto do semestre: escolho um problema de segurança, construo um detector com
 │   ├── aula5_modelagem_detector_malware_uci_splunk.ipynb
 │   ├── aula6_ueba_anomalias_process_mining.ipynb
 │   ├── aula10_ataques_adversariais_fgsm_pgd.ipynb   # Etapa 2: FGSM, PGD e defesas
-│   └── aula13_triagem_llm.ipynb                     # Etapa 2: triagem de alertas com LLM
+│   ├── aula13_triagem_llm.ipynb                     # Etapa 2: triagem de alertas com LLM
+│   └── av2_ataque_evasao_detector_malware.ipynb    # AV2: ataque de evasão ao detector da AV1
 ├── av1/                  # relatório, guia, roteiro e apresentação da AV1
 │   └── Entregas/         # pacote de entrega: relatório (PDF) + notebook + apresentação
 ├── av2/                  # relatório de ataques e defesas, matriz de risco AI RMF, figuras
@@ -93,6 +94,10 @@ Notebook escolhido: **aula 5** (Random Forest sobre a base UCI 541). Fiz duas al
 O relatório, o roteiro, o guia e a apresentação estão em [`av1/`](av1/); o pacote de entrega (relatório em PDF + notebook executado + apresentação) está em [`av1/Entregas/`](av1/Entregas/).
 
 ## AV2 — Etapa 2 (atacar e defender)
+
+**Entregável avaliado da AV2:** [`av2/av2_relatorio_evasao_detector.md`](av2/av2_relatorio_evasao_detector.md) (relatório; o PDF fica na entrega do Classroom) e o notebook [`notebooks/av2_ataque_evasao_detector_malware.ipynb`](notebooks/av2_ataque_evasao_detector_malware.ipynb), que reproduz o detector da AV1 e aplica, no espaço de features, dois ataques de evasão da atividade assíncrona. **Ataque 1** (anexar bytes ao overlay, ATLAS AML.CS0003/AML.T0015, caixa-preta) não evade — leva o recall de malware a 1,000, porque na base o malware já tem `filesize` maior que o benigno. **Ataque 2** (manipular o layout do PE, OWASP ML01, caixa-cinza) derruba o recall de **0,963 para 0,802** (18,5% do malware detectado passa a escapar), confirmando o viés de origem achado na AV1. Reteste com **treino adversarial** corta a evasão de 19,8% para 2,0%; e a variante 1b da AV1 (sem as features de origem) fica imune. Figuras em [`av2/figuras/`](av2/figuras/).
+
+O material anterior da Etapa 2 (abaixo) é da aula 10 (ataque a um modelo de imagens) e serviu de base.
 
 Alvo principal: o classificador de imagens da aula 2 (`models/modelo_aula2.h5`, MobileNetV2 do Teachable Machine). No notebook da [aula 10](notebooks/aula10_ataques_adversariais_fgsm_pgd.ipynb):
 
