@@ -116,7 +116,7 @@ Este é o fecho do ciclo AV1 → AV2: a variante **1b**, que na AV1 **removeu** 
 - ANDERSON, H. S. et al. **Learning to Evade Static PE Machine Learning Malware Models via Reinforcement Learning**. arXiv:1801.08917, 2018. Disponível em: https://arxiv.org/abs/1801.08917
 - KANTCHELIAN, A.; TYGAR, J. D.; JOSEPH, A. D. **Evasion and Hardening of Tree Ensemble Classifiers**. ICML, 2016. Disponível em: https://arxiv.org/abs/1509.07892
 - PEDREGOSA, F. et al. **Scikit-learn: Machine Learning in Python**. JMLR 12, 2011. Documentação do `RandomForestClassifier` e das métricas usadas: https://scikit-learn.org/stable/
-- Repositório com o notebook, o relatório e as figuras: [github.com/rafaelholder/CESAR-2026.2-ia-ciberseguranca.](https://github.com/rafaelholder/CESAR-2026.2-ia-ciberseguranca.) (`notebooks/av2_ataque_evasao_detector_malware.ipynb` e pasta `av2/`)
+- Repositório com o notebook, o relatório e as figuras: https://github.com/rafaelholder/CESAR-2026.2-ia-ciberseguranca (`notebooks/av2_ataque_evasao_detector_malware.ipynb` e pasta `av2/`)
 
 ## Uso de IA
 
